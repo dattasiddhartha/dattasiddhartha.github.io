@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#171716" />
+  <title>ChessELM — Expanding Language Model for Chess</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FCFBF8;
+      --surface: #F5F3EE;
+      --fg: #171716;
+      --body: #2B2A28;
+      --muted: #6B6963;
+      --rule: #E6E3DC;
+      --accent: #B8432A;
+      --accent-hover: #96331D;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    #gate-shell {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .gate-card {
+      width: 100%; max-width: 420px; padding: 30px; border-radius: 12px;
+      background: #FFFFFF; border: 1px solid var(--rule);
+      box-shadow: 0 8px 30px rgba(23, 23, 22, 0.06);
+    }
+    .gate-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+    .gate-title {
+      margin: 0 0 8px; font-family: var(--font-serif); font-size: 23px;
+      font-weight: 500; color: var(--fg); letter-spacing: -0.015em;
+    }
+    .gate-sub { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .gate-input {
+      width: 100%; padding: 10px 13px; border-radius: 6px;
+      border: 1px solid #D8D4CB; background: var(--bg);
+      color: var(--fg); font-size: 14px; outline: none; margin-bottom: 12px;
+    }
+    .gate-input:focus { border-color: var(--accent); background: #FFFFFF; }
+    .gate-btn {
+      width: 100%; padding: 10px 16px; border-radius: 6px; border: none;
+      background: var(--accent);
+      color: #FCFBF8; font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .gate-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .gate-btn:disabled { opacity: 0.5; cursor: wait; }
+    .gate-bar {
+      width: 100%; height: 5px; border-radius: 999px; background: #ECE9E1; overflow: hidden;
+    }
+    .gate-bar-fill {
+      width: 45%; height: 100%; border-radius: 999px; background: var(--accent);
+      animation: slideLoad 1.1s infinite ease-in-out;
+    }
+    @keyframes slideLoad {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .gate-err { margin-top: 10px; font-size: 12.5px; color: #B91C1C; min-height: 18px; }
+    .gate-foot { margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div id="gate-shell">
+      <div class="gate-card" style="text-align:center;">
+        <div class="gate-brand" style="justify-content:center;">
+          <svg width="34" height="34" viewBox="0 0 128 128" role="img" aria-label="Isotopic AI Logo">
+            <rect x="2" y="2" width="124" height="124" rx="26" fill="#171716" stroke="#2B2A28" stroke-width="2.5"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="64,20 102,42 102,86 64,108 26,86 26,42" stroke="#FCFBF8" stroke-width="4.2" stroke-opacity="0.28"/>
+              <ellipse cx="64" cy="64" rx="42" ry="17" transform="rotate(-32 64 64)" stroke="#FCFBF8" stroke-width="5.5" stroke-opacity="0.94"/>
+              <ellipse cx="64" cy="64" rx="42" ry="17" transform="rotate(32 64 64)" stroke="#FCFBF8" stroke-width="5.5" stroke-opacity="0.94"/>
+            </g>
+            <circle cx="64" cy="64" r="10.5" fill="#B8432A"/>
+            <circle cx="96" cy="44" r="8.5" fill="#171716"/>
+            <circle cx="96" cy="44" r="6" fill="#B8432A"/>
+          </svg>
+          <div style="text-align:left;">
+            <div style="font-family:var(--font-serif);font-weight:600;font-size:16px;color:#171716;">Isotopic AI</div>
+            <div style="font-size:11.5px;color:#6B6963;">Expanding Language Models</div>
+          </div>
+        </div>
+        <h1 class="gate-title" style="font-size:20px;">Loading ChessELM</h1>
+        <p id="gate-status" class="gate-sub" style="margin-bottom:14px;">
+          Preparing workspace...
+        </p>
+        <div class="gate-bar"><div class="gate-bar-fill"></div></div>
+        <div id="gate-err" class="gate-err"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./gate-loader.js" defer></script>
+</body>
+</html>
