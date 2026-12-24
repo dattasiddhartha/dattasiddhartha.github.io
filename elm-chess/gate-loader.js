@@ -1,9 +1,9 @@
 (function () {
   "use strict";
-  const _p0 = [65,55,54,207,26,229,180,32,118,233,162,163,141,44,173,171];
-  const _k0 = [93,224,36,35,211,239,186,244,108,135,189,105,213,64,197,177];
-  const _p1 = [40,39,91,212,104,225,11,236,235,61,11,243,48,128,156,152];
-  const _k1 = [233,70,123,163,34,128,92,8,91,220,88,207,171,65,141,169];
+  const _p0 = [72,190,239,61,59,38,113,220,25,164,116,155,177,41,71,135];
+  const _k0 = [250,152,225,1,203,66,238,182,85,227,231,101,56,187,226,144];
+  const _p1 = [42,193,187,113,7,200,103,72,47,13,212,104,251,133,249,185];
+  const _k1 = [179,52,246,88,162,116,230,72,107,156,87,85,244,218,166,38];
 
   function _deriveSeed() {
     const h = (window.location.hostname || "").toLowerCase();
@@ -68,6 +68,7 @@
 
       const MODEL_VAULT_PATHS = {
         small: "./models/small.enc",
+        medium: "./models/medium.enc",
         large: "./models/large_step450_2591.enc",
         large_base_1921: "./models/large_base_1921.enc",
         large_fast_2580: "./models/large_fast_2580.enc",
@@ -89,8 +90,8 @@
       }
 
       window.__ELM_VAULT__ = {
-        manifest: JSON.parse(dec.decode(files["manifest.json"])),
-        checkpointBuffer: files["checkpoint.bin"],
+        manifest: null,
+        checkpointBuffer: null,
         trainingTelemetry: files["training_telemetry.json"]
           ? JSON.parse(dec.decode(files["training_telemetry.json"]))
           : null,
