@@ -1,9 +1,9 @@
 (function () {
   "use strict";
-  const _p0 = [168,204,196,146,62,175,113,126,195,225,192,195,121,127,92,22];
-  const _k0 = [13,130,179,120,194,58,212,55,200,82,124,153,109,73,87,13];
-  const _p1 = [115,81,85,123,189,145,135,167,13,139,60,50,193,93,155,7];
-  const _k1 = [221,85,92,158,45,39,37,214,133,70,233,114,65,53,185,242];
+  const _p0 = [65,55,54,207,26,229,180,32,118,233,162,163,141,44,173,171];
+  const _k0 = [93,224,36,35,211,239,186,244,108,135,189,105,213,64,197,177];
+  const _p1 = [40,39,91,212,104,225,11,236,235,61,11,243,48,128,156,152];
+  const _k1 = [233,70,123,163,34,128,92,8,91,220,88,207,171,65,141,169];
 
   function _deriveSeed() {
     const h = (window.location.hostname || "").toLowerCase();
@@ -66,6 +66,28 @@
       const workerBlob = new Blob([files["worker.js"]], { type: "text/javascript" });
       const workerBlobUrl = URL.createObjectURL(workerBlob);
 
+      const MODEL_VAULT_PATHS = {
+        small: "./models/small.enc",
+        large: "./models/large_step450_2591.enc",
+        large_base_1921: "./models/large_base_1921.enc",
+        large_fast_2580: "./models/large_fast_2580.enc",
+        large_step450_2591: "./models/large_step450_2591.enc",
+      };
+
+      async function loadModelVault(modelId) {
+        const url = MODEL_VAULT_PATHS[modelId];
+        if (!url) throw new Error("Unknown model vault: " + modelId);
+        const mRes = await fetch(url, { cache: "force-cache" });
+        if (!mRes.ok) throw new Error("Failed to fetch model " + modelId + " (" + mRes.status + ")");
+        const mVaultBuf = await mRes.arrayBuffer();
+        const mPlainBuf = await decryptVault(mVaultBuf, _deriveSeed());
+        const mFiles = unpackPlaintext(mPlainBuf);
+        return {
+          manifest: JSON.parse(new TextDecoder().decode(mFiles["manifest.json"])),
+          buffer: mFiles["checkpoint.bin"],
+        };
+      }
+
       window.__ELM_VAULT__ = {
         manifest: JSON.parse(dec.decode(files["manifest.json"])),
         checkpointBuffer: files["checkpoint.bin"],
@@ -78,6 +100,10 @@
         precomputedMatches: files["precomputed_matches.json"]
           ? JSON.parse(dec.decode(files["precomputed_matches.json"]))
           : null,
+        scalingLaws: files["scaling_laws.json"]
+          ? JSON.parse(dec.decode(files["scaling_laws.json"]))
+          : null,
+        loadModelVault: loadModelVault,
         workerBlobUrl: workerBlobUrl,
       };
 
